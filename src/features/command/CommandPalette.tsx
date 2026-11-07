@@ -121,7 +121,7 @@ export function CommandPalette() {
                       let segmentOffset = 0;
 
                       return (
-                        <li key={command.id} role="option" aria-selected={isActive}>
+                        <li key={command.id}>
                           <button
                             type="button"
                             data-active={isActive}

@@ -18,6 +18,16 @@ export interface QueryParamsApi<T extends Record<string, string>> {
   activeCount: number;
 }
 
+function serializeQueryParam(value: unknown): string {
+  if (typeof value === "string") {
+    return value;
+  }
+  if (typeof value === "number" || typeof value === "boolean") {
+    return `${value}`;
+  }
+  return JSON.stringify(value);
+}
+
 export function useQueryParams<T extends Record<string, string>>(
   defaults: T
 ): QueryParamsApi<T> {
@@ -42,12 +52,7 @@ export function useQueryParams<T extends Record<string, string>>(
               next.delete(key);
               return;
             }
-            const strValue =
-              typeof value === "string"
-                ? value
-                : typeof value === "number" || typeof value === "boolean"
-                  ? `${value}`
-                  : JSON.stringify(value);
+            const strValue = serializeQueryParam(value);
             if (strValue === defaults[key]) {
               next.delete(key);
               return;

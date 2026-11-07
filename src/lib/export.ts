@@ -16,14 +16,19 @@ export interface CsvColumn<T> {
   format?: (row: T) => string | number;
 }
 
+function formatCsvCellText(value: unknown): string {
+  if (typeof value === "string") {
+    return value;
+  }
+  if (typeof value === "number" || typeof value === "boolean") {
+    return `${value}`;
+  }
+  return JSON.stringify(value);
+}
+
 function escapeCsvCell(value: unknown): string {
   if (value === null || value === undefined) return "";
-  const text =
-    typeof value === "string"
-      ? value
-      : typeof value === "number" || typeof value === "boolean"
-        ? `${value}`
-        : JSON.stringify(value);
+  const text = formatCsvCellText(value);
   if (/[",\n;]/.test(text)) {
     return `"${text.replace(/"/g, '""')}"`;
   }
